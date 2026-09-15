@@ -26,7 +26,10 @@ let package = Package(
             name: "SwiftTasksVisionCore",
             dependencies: ["MediaPipeCommonGraphLibraries", "MediaPipeTasksVision"],
             linkerSettings: [
-                .unsafeFlags(["-ObjC"]),
+                // -ObjC removed (Atasuai fork): unsafeFlags make a package unconsumable by version, which is
+                // contagious to any package that depends on this one (AtasuaiLive). MediaPipeTasksVision is a static
+                // lib whose Obj-C classes/categories still need -ObjC — so it is set on the ROOT APP target instead
+                // (Atasuaiseller OTHER_LDFLAGS), which is exempt from the rule. See AtasuaiLiveiOS CHANGELOG 1.6.1.
                 .linkedFramework("CoreMedia"),
                 .linkedFramework("CoreVideo"),
                 .linkedFramework("AVFoundation"),
